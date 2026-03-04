@@ -6,6 +6,9 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ChatbotController;
+use App\Models\Post;
+use App\Models\Document;
+use App\Models\Category;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,33 +21,47 @@ use App\Http\Controllers\ChatbotController;
 |
 */
 
-Route::get('/', [HomeController::class, 'index']);
+//route publik
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/berita', [HomeController::class, 'berita'])->name('publik.berita');
 Route::get('/berita/{slug}', [HomeController::class, 'bacaBerita'])->name('publik.baca-berita');
 Route::get('/dokumen', [HomeController::class, 'dokumen'])->name('publik.dokumen');
-Route::post('/chatbot/ask', [ChatbotController::class, 'ask'])->name('chatbot.ask');
+Route::get('/profil', [App\Http\Controllers\HomeController::class, 'profil'])->name('publik.profil');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    // Halaman Dashboard Utama
+// Chatbot dibatasi maksimal 10 request per menit untuk mencegah spam
+Route::post('/chatbot/ask', [ChatbotController::class, 'ask'])->middleware('throttle:10,1')->name('chatbot.ask');
+
+//route admin (hanya untuk user yang sudah login)
+Route::middleware(['auth'])->group(function () {
+    // Dashboard Admin
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // Halaman Kelola Berita (Otomatis membuat banyak route berkat "resource")
+    // CRUD Berita & Dokumen (Menggunakan Route Resource agar otomatis)
     Route::resource('posts', PostController::class);
-});
+    Route::resource('documents', DocumentController::class);
+    Route::resource('categories', CategoryController::class);
 
-Route::middleware('auth')->group(function () {
+    // Route bawaan profil Breeze
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// File auth.php bawaan Breeze
 require __DIR__.'/auth.php';
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        // Mengambil hitungan jumlah data untuk ditampilkan di dashboard
+        $count = [
+            'posts' => Post::count(),
+            'documents' => Document::count(),
+            'categories' => Category::count(),
+        ];
+        
+        return view('dashboard', compact('count'));
     })->name('dashboard');
 
     // Rute Kelola Berita

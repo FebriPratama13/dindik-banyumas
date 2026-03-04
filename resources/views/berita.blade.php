@@ -16,7 +16,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <a href="{{ url('/') }}" class="flex items-center gap-3 hover:opacity-90 transition">
-                    <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-blue-900 font-bold">BMS</div>
+                    <img src="{{ asset('images/logo_dindik.png') }}" alt="Logo Dindik Banyumas" class="w-10 h-10 object-contain">
                     <span class="font-bold text-xl tracking-wide">Dindik Banyumas</span>
                 </a>
                 <div class="hidden md:flex space-x-6 text-sm font-medium">

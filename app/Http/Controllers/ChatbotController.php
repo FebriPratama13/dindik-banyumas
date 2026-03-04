@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log; // Tambahkan ini untuk melihat log error
+use Illuminate\Support\Facades\Log; 
 
 class ChatbotController extends Controller
 {

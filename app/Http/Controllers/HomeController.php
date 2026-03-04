@@ -52,4 +52,9 @@ class HomeController extends Controller
 
         return view('dokumen', compact('dokumen'));
     }
+
+    public function profil()
+    {
+        return view('profil');
+    }
 }

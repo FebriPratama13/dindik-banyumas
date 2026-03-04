@@ -22,7 +22,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-blue-900 font-bold">BMS</div>
+                    <img src="{{ asset('images/logo_dindik.png') }}" alt="Logo Dindik Banyumas" class="w-10 h-10 object-contain">
                     <span class="font-bold text-xl tracking-wide">Dindik Banyumas</span>
                 </div>
                 <div class="hidden md:flex space-x-6 text-sm font-medium">
@@ -51,8 +51,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row gap-12 items-center">
                 <div class="md:w-1/2">
-                    <div class="aspect-video bg-gray-200 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 shadow-inner">
-                        [Foto Gedung Dinas Pendidikan]
+                    <div class="aspect-video bg-gray-200 rounded-xl overflow-hidden shadow-lg border border-gray-100">
+                        <img src="{{ asset('images/gedung_dindik.jpg') }}" 
+                            alt="Gedung Dinas Pendidikan Kabupaten Banyumas" 
+                            class="w-full h-full object-cover transform hover:scale-105 transition duration-500">
                     </div>
                 </div>
                 <div class="md:w-1/2">
@@ -66,7 +68,7 @@
                         <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&check;</span> Pengembangan Karir Pendidik & Tenaga Kependidikan</li>
                         <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">&check;</span> Pengelolaan Dana Bantuan Operasional Sekolah (BOS)</li>
                     </ul>
-                    <a href="#" class="inline-block mt-8 text-blue-700 font-semibold hover:underline">Baca Profil Lengkap &rarr;</a>
+                    <a href="{{ route('publik.profil') }}" class="inline-block mt-8 text-blue-700 font-semibold hover:underline">Baca Profil Lengkap &rarr;</a>
                 </div>
             </div>
         </div>
