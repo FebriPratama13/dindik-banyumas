@@ -1,66 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Informasi & CMS Dinas Pendidikan Kabupaten Banyumas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sebuah platform web komprehensif yang dirancang untuk mengelola informasi, berita, dan dokumen publik milik Dinas Pendidikan Kabupaten Banyumas. Sistem ini dilengkapi dengan Content Management System (CMS) yang terstruktur dan Asisten AI Virtual cerdas untuk menjawab pertanyaan masyarakat.
 
-## About Laravel
+## ✨ Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Portal Publik Modern:** Tampilan beranda yang responsif dan cepat menggunakan Tailwind CSS.
+- **Manajemen Berita (CMS):** Sistem pembuatan, pengeditan, dan publikasi artikel/berita dengan dukungan gambar *thumbnail* dan kategori.
+- **Pusat Unduhan Dokumen:** Fitur untuk mengunggah dan mendistribusikan dokumen publik (PDF, Word, Excel) kepada masyarakat.
+- **Asisten AI Terintegrasi:** *Widget chatbot* pintar yang ditenagai oleh **Google Gemini API** (versi `gemini-2.5-flash` / `gemini-1.5-flash`) untuk menjawab FAQ (Frequently Asked Questions) masyarakat secara otomatis.
+- **Autentikasi Aman:** Sistem *login* admin yang aman menggunakan arsitektur Laravel Breeze.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** Laravel 9.x (PHP)
+- **Frontend Admin:** Blade Templating, Alpine.js
+- **Frontend Publik:** HTML5, Tailwind CSS (via CDN)
+- **Database:** MySQL
+- **AI Integration:** Google Generative AI (Gemini) via HTTP Client
 
-## Learning Laravel
+## 📋 Persyaratan Sistem (Prerequisites)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Sebelum menjalankan aplikasi ini, pastikan komputer Anda telah menginstal:
+- PHP >= 8.0.2
+- Composer
+- Node.js & NPM
+- MySQL / MariaDB
+- Akun Google AI Studio (untuk mendapatkan API Key Gemini)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🚀 Cara Instalasi & Menjalankan Aplikasi Lokal
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Ikuti langkah-langkah berikut untuk menjalankan proyek ini di mesin lokal:
 
-## Laravel Sponsors
+1. **Clone Repository**
+   ```bash
+   git clone [https://github.com/username-kamu/dindik-banyumas.git](https://github.com/username-kamu/dindik-banyumas.git)
+   cd dindik-banyumas
+Install Dependensi Backend & Frontend
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Bash
+composer install
+npm install && npm run build
+Konfigurasi Environment
+Salin file .env.example menjadi .env.
 
-### Premium Partners
+Bash
+cp .env.example .env
+Buka file .env dan sesuaikan konfigurasi database kamu:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+Cuplikan kode
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database_kamu
+DB_USERNAME=root
+DB_PASSWORD=
+PENTING: Tambahkan API Key Gemini milikmu di baris paling bawah pada file .env:
 
-## Contributing
+Cuplikan kode
+GEMINI_API_KEY=masukkan_api_key_kamu_di_sini
+Generate Application Key
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Bash
+php artisan key:generate
+Migrasi dan Seeding Database
+Perintah ini akan membuat struktur tabel dan mengisi data dummy awal, termasuk akun Admin.
 
-## Code of Conduct
+Bash
+php artisan migrate --seed
+(Opsional) Buat symlink untuk folder penyimpanan gambar/dokumen:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Bash
+php artisan storage:link
+Jalankan Server
 
-## Security Vulnerabilities
+Bash
+php artisan serve
+Aplikasi publik sekarang dapat diakses di http://localhost:8000.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+🔐 Akses Admin (Default)
+Jika kamu menjalankan perintah seeding (--seed) pada langkah ke-5, kamu bisa masuk ke halaman CMS (/login) menggunakan kredensial berikut:
 
-## License
+Email: admin@dindik.banyumaskab.go.id
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Password: password123
+
+📷 Cuplikan Layar (Screenshots)
+(Tambahkan beberapa gambar screenshot halaman beranda, chatbot, dan dashboard admin di sini agar repository-mu lebih menarik).
+
+
+### Tips Tambahan:
+1. **Screenshots itu Penting:** Jangan lupa mengganti bagian "Cuplikan Layar" dengan gambar asli dari *website*-mu (misal: *screenshot* beranda dan *screenshot chatbot* saat sedang membalas pesan). Ini sangat disukai oleh *recruiter* atau orang yang melihat portofoliomu.
+2. **Ubah URL Clone:** Pada langkah instalasi nomor 1, pastikan URL `github.com/username-kamu/...` diubah sesuai dengan alamat *repository* milikmu.
+
+Apakah kamu ingin kita lanjut membahas cara mengunggah (*push*) pembaruan ini beserta kode *chatbot* dan tampilan publik yang baru ke GitHub?
