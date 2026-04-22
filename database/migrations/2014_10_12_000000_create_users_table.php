@@ -19,6 +19,14 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            
+            // TAMBAHAN BARU:
+            // Role bisa 'admin' atau 'guru'. Default saat orang daftar adalah 'guru'
+            $table->enum('role', ['admin', 'guru'])->default('guru');
+            
+            // is_approved: 0 (belum disetujui), 1 (sudah disetujui). Default 0.
+            $table->boolean('is_approved')->default(false); 
+            
             $table->rememberToken();
             $table->timestamps();
         });

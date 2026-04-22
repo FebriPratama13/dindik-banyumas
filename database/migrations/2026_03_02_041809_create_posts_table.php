@@ -15,15 +15,16 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            // Relasi ke tabel users dan categories
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('category_id')->constrained()->onDelete('cascade');
             
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('content');
-            $table->string('image_path')->nullable(); // Boleh kosong jika tidak ada gambar
-            $table->enum('status', ['draft', 'published'])->default('draft');
+            $table->string('image_path')->nullable();
+            
+            $table->enum('status', ['draft', 'pending', 'published'])->default('pending');
+            
             $table->timestamps();
         });
     }

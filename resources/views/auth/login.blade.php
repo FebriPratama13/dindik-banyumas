@@ -50,6 +50,13 @@
             </button>
         </div>
         
+        <div class="text-center mt-4 text-sm text-gray-600">
+            Belum punya akun? 
+            <a href="{{ route('register') }}" class="font-bold text-blue-600 hover:text-blue-800 hover:underline transition duration-150 ease-in-out">
+                Daftar sekarang
+            </a>
+        </div>
+        
         <div class="text-center mt-6 pt-4 border-t border-gray-100">
              <a href="/" class="text-sm text-gray-500 hover:text-blue-600 transition flex items-center justify-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>

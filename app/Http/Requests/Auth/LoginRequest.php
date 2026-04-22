@@ -49,6 +49,17 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // ==========================================
+        // TAMBAHAN: Cek persetujuan akun
+        // ==========================================
+        if (! Auth::user()->is_approved) {
+            Auth::logout(); 
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun Anda sedang menunggu persetujuan dari Admin. Silakan cek berkala.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
